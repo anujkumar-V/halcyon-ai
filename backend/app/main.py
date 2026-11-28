@@ -37,6 +37,12 @@ app.include_router(incidents_router, prefix="/api")
 app.include_router(triage_router, prefix="/api")
 app.include_router(metrics_router, prefix="/api")
 
+# Direct aliases for /health, /metrics, /triage, /incidents
+app.include_router(health_router)
+app.include_router(incidents_router)
+app.include_router(triage_router)
+app.include_router(metrics_router)
+
 @app.get("/")
 async def root():
     return {

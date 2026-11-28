@@ -6,8 +6,16 @@ import {
   TriageResult,
 } from "./types";
 
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
+// Clean and normalize API base URL (defaults to production Render backend)
+const rawBaseUrl =
+  process.env.NEXT_PUBLIC_API_URL || "https://halcyon-ai.onrender.com/api";
+
+const cleanBaseUrl = rawBaseUrl.trim().replace(/\/+$/, "");
+
+// Ensure it points to /api even if user provided raw domain without /api
+export const API_BASE_URL = cleanBaseUrl.endsWith("/api")
+  ? cleanBaseUrl
+  : `${cleanBaseUrl}/api`;
 
 export async function fetchHealth(): Promise<HealthResponse> {
   const res = await fetch(`${API_BASE_URL}/health`, {
