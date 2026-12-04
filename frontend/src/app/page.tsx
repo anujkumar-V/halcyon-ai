@@ -47,8 +47,8 @@ function Header({
           </span>
         </div>
 
-        {/* Right: Live API status dot + OPEN WAR ROOM link */}
-        <div className="flex items-center gap-6">
+        {/* Right: Live API status dot + Login + OPEN WAR ROOM link */}
+        <div className="flex items-center gap-3 sm:gap-6">
           <div className="flex items-center gap-2 text-xs font-mono">
             <span
               className={`w-1.5 h-1.5 rounded-full ${
@@ -59,7 +59,7 @@ function Header({
                   : "bg-[#E0231C] shadow-[0_0_8px_#E0231C]"
               }`}
             />
-            <span className="text-zinc-400 tracking-wider uppercase text-[11px]">
+            <span className="hidden xs:inline sm:inline text-zinc-400 tracking-wider uppercase text-[10px] sm:text-[11px]">
               {healthLoading
                 ? "CHECKING PULSE"
                 : isOnline
@@ -69,8 +69,15 @@ function Header({
           </div>
 
           <Link
+            href="/login"
+            className="text-[11px] sm:text-xs font-mono tracking-[0.15em] text-zinc-400 hover:text-[#F4F4F5] uppercase transition-colors"
+          >
+            Login
+          </Link>
+
+          <Link
             href="/war-room"
-            className="group inline-flex items-center gap-1.5 text-xs font-mono tracking-[0.15em] text-[#F4F4F5] hover:text-[#E0231C] uppercase transition-colors"
+            className="group inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-mono tracking-[0.15em] text-[#F4F4F5] hover:text-[#E0231C] uppercase transition-colors"
           >
             <span>OPEN WAR ROOM</span>
             <span className="transition-transform duration-200 group-hover:translate-x-1 text-[#E0231C]">
@@ -485,7 +492,206 @@ function Chapter02Pipeline() {
 }
 
 // ---------------------------------------------------------------------------
-// 5. CHAPTER 03 — AFTERLIGHT (Final CTA + Minimal Footer)
+// 5. 03 — BUSINESS MODEL & ENTERPRISE PRICING
+// ---------------------------------------------------------------------------
+const PRICING_TIERS = [
+  {
+    id: "starter",
+    badge: "SOLO DEVS",
+    name: "Starter",
+    price: "$0",
+    period: "/mo",
+    description:
+      "Built for indie builders and solo engineers testing autonomous 3 AM incident triage.",
+    features: [
+      "50 autonomous triages / mo",
+      "Local zero-trust secret scrubber",
+      "Gemini RCA & unified Git diff",
+      "SQLite WAL local incident ledger",
+    ],
+    cta: "START FREE IN WAR ROOM →",
+    href: "/war-room",
+    highlighted: false,
+  },
+  {
+    id: "pro",
+    badge: "RECOMMENDED · SRE TEAMS",
+    name: "Pro SRE Team",
+    price: "$49",
+    period: "/engineer/mo",
+    description:
+      "Full autonomous on-call protection with live vendor outage detection and incident webhooks.",
+    features: [
+      "Unlimited autonomous triages",
+      "Live Olostep vendor status scraping",
+      "Slack & PagerDuty webhook ingestion",
+      "5-Layer prompt-injection isolation",
+      "Instant rollback & public status drafts",
+    ],
+    cta: "DEPLOY PRO PROTECTION →",
+    href: "/war-room",
+    highlighted: true,
+  },
+  {
+    id: "enterprise",
+    badge: "CUSTOM SLA",
+    name: "Enterprise Custom",
+    price: "Custom",
+    period: "SLA",
+    description:
+      "Dedicated zero-egress infrastructure and compliance controls for high-throughput production fleets.",
+    features: [
+      "Self-hosted VPC deployment",
+      "SOC2 Type II immutable audit logs",
+      "Custom incident runbooks & playbooks",
+      "Dedicated on-call model routing & SSO",
+    ],
+    cta: "REQUEST VPC ACCESS →",
+    href: "/login",
+    highlighted: false,
+  },
+];
+
+function Chapter03Pricing() {
+  return (
+    <section
+      id="pricing"
+      className="py-24 sm:py-32 bg-[#0A0A0B] border-t border-zinc-800/80"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        {/* Section Header */}
+        <div className="max-w-3xl space-y-3">
+          <div className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.25em] text-[#E0231C] uppercase">
+            <span>03</span>
+            <span className="text-zinc-600">/</span>
+            <span>COMMERCIAL ARCHITECTURE</span>
+          </div>
+
+          <h2 className="text-3xl sm:text-4xl font-light tracking-[-0.02em] uppercase text-[#F4F4F5]">
+            Business Model &amp; Enterprise Pricing
+          </h2>
+          <p className="text-zinc-400 text-sm sm:text-base font-light">
+            Predictable per-seat SRE coverage designed to eliminate midnight
+            downtime burn before a single customer notices.
+          </p>
+        </div>
+
+        {/* 3 Dark-Themed SaaS Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {PRICING_TIERS.map((tier) => (
+            <div
+              key={tier.id}
+              className={`relative flex flex-col justify-between rounded-sm border p-6 sm:p-8 transition-colors duration-200 ${
+                tier.highlighted
+                  ? "border-[#E0231C]/60 bg-[#0F0E10] shadow-[0_0_40px_-15px_rgba(224,35,28,0.28)]"
+                  : "border-zinc-800/80 bg-[#0D0D10] hover:border-zinc-700"
+              }`}
+            >
+              <div className="space-y-6">
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-sm border text-[10px] font-mono tracking-[0.18em] uppercase ${
+                      tier.highlighted
+                        ? "border-[#E0231C]/40 bg-[#E0231C]/10 text-[#E0231C]"
+                        : "border-zinc-800 bg-zinc-900/70 text-zinc-400"
+                    }`}
+                  >
+                    {tier.badge}
+                  </span>
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="text-xl font-normal tracking-tight text-[#F4F4F5]">
+                    {tier.name}
+                  </h3>
+                  <div className="flex items-baseline gap-1.5 font-mono">
+                    <span className="text-3xl sm:text-4xl font-light text-white tracking-tight">
+                      {tier.price}
+                    </span>
+                    <span className="text-xs text-zinc-500 uppercase tracking-wider">
+                      {tier.period}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm font-light text-zinc-400 leading-relaxed pt-1">
+                    {tier.description}
+                  </p>
+                </div>
+
+                <ul className="space-y-2.5 border-t border-zinc-800/80 pt-5">
+                  {tier.features.map((feat) => (
+                    <li
+                      key={feat}
+                      className="flex items-start gap-2.5 text-xs font-mono text-zinc-300"
+                    >
+                      <span
+                        className={
+                          tier.highlighted
+                            ? "text-[#10B981] shrink-0"
+                            : "text-[#E0231C] shrink-0"
+                        }
+                      >
+                        ✓
+                      </span>
+                      <span className="font-sans font-light text-zinc-300">
+                        {feat}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="pt-8">
+                <Link
+                  href={tier.href}
+                  className={`w-full inline-flex items-center justify-center px-5 py-3 rounded-sm text-[11px] font-mono font-medium tracking-[0.18em] uppercase transition-all duration-200 ${
+                    tier.highlighted
+                      ? "bg-[#E0231C] hover:bg-[#C01B15] text-[#F4F4F5] shadow-[0_0_25px_-5px_rgba(224,35,28,0.45)]"
+                      : "border border-zinc-800 hover:border-zinc-600 bg-zinc-900/50 text-zinc-300 hover:text-white"
+                  }`}
+                >
+                  {tier.cta}
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Concise ROI Callout Banner */}
+        <div className="rounded-sm border border-[#10B981]/30 bg-[#0D1210] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex items-start sm:items-center gap-3.5">
+            <span className="w-2 h-2 rounded-full bg-[#10B981] shadow-[0_0_10px_#10B981] mt-1.5 sm:mt-0 shrink-0" />
+            <div className="space-y-1">
+              <div className="text-[11px] font-mono tracking-[0.2em] text-[#10B981] uppercase">
+                EMPIRICAL ROI BREAK-EVEN
+              </div>
+              <p className="text-sm sm:text-base font-light text-[#F4F4F5]">
+                Preventing a single 42-minute P1 outage (
+                <span className="font-mono text-[#10B981] font-medium">
+                  $26,880 saved
+                </span>
+                ) pays for{" "}
+                <span className="font-mono text-white font-medium">
+                  45+ years
+                </span>{" "}
+                of Pro SRE Team seats.
+              </p>
+            </div>
+          </div>
+
+          <Link
+            href="/war-room"
+            className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-[#10B981]/40 hover:bg-[#10B981]/10 text-[#10B981] text-[11px] font-mono tracking-[0.18em] uppercase transition-colors"
+          >
+            <span>VERIFY BURN RATE →</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 6. CHAPTER 04 — AFTERLIGHT (Final CTA + Minimal Footer)
 // ---------------------------------------------------------------------------
 function Chapter03Afterlight() {
   return (
@@ -502,7 +708,7 @@ function Chapter03Afterlight() {
 
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-8">
           <div className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.25em] text-[#E0231C] uppercase">
-            <span>03</span>
+            <span>04</span>
             <span className="text-zinc-600">/</span>
             <span>AFTERLIGHT</span>
           </div>
@@ -611,6 +817,7 @@ export default function LandingPage() {
         <Chapter00Hero />
         <Chapter01Incident metrics={metrics} />
         <Chapter02Pipeline />
+        <Chapter03Pricing />
         <Chapter03Afterlight />
       </main>
     </div>
